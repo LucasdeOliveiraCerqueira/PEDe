@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>PEDe | Home</title>
+	<meta name="description" content="Área inicial interna do PEDe com resumo, navegação e ações rápidas.">
+	<link rel="stylesheet" href="home.css">
+</head>
+<body>
+	<div class="app-shell">
+		<!-- Navegação lateral -->
+		<aside class="sidebar">
+			<div class="sidebar-brand">
+				<span class="logo-mark" aria-hidden="true"></span>
+				<div>
+					<strong>PEDe</strong>
+					<span>Área interna</span>
+				</div>
+			</div>
+
+			<nav class="nav-group" aria-label="Menu lateral">
+				<a class="nav-link active" href="home.html">Resumo</a>
+				<a class="nav-link" href="login.html" id="logoutLink">Sair</a>
+			</nav>
+		</aside>
+
+		<main class="main-area">
+			<script>
+				if (!sessionStorage.getItem('pedeUser')) {
+					window.location.href = 'login.html';
+				}
+			</script>
+
+			<!-- Barra superior com busca e usuário -->
+			<section class="topbar">
+				<div class="searchbar">
+					<input type="search" placeholder="Pesquisar algo rápido..." aria-label="Pesquisar">
+				</div>
+
+				<div class="profile-pill">
+					<span class="avatar" aria-hidden="true"></span>
+					<div>
+						<strong id="welcomeUser">Olá</strong>
+						<span class="profile-subtitle">Bem-vindo de volta</span>
+					</div>
+				</div>
+			</section>
+
+			<!-- Destaque principal -->
+			<section class="page-hero">
+				<article class="hero-card">
+					<span class="eyebrow">Resumo do painel</span>
+					<h1>Menos blocos. Mais visão.</h1>
+					<p>
+						A home foi reduzida para mostrar só o necessário, com navegação curta e blocos que já resumem o estado geral.
+					</p>
+					<div class="hero-actions">
+						<a class="btn btn-primary" href="index.html">Voltar ao início</a>
+						<a class="btn btn-secondary" href="login.html">Trocar usuário</a>
+					</div>
+					<div class="hero-note-grid">
+						<div class="hero-note">
+							<strong>Atalho</strong>
+							<span>início rápido da sessão</span>
+						</div>
+						<div class="hero-note">
+							<strong>Estado</strong>
+							<span>estrutura enxuta e ativa</span>
+						</div>
+					</div>
+				</article>
+
+				<div class="metric-strip">
+					<div class="metric-card">
+						<strong>03</strong>
+						<span>páginas públicas</span>
+					</div>
+					<div class="metric-card">
+						<strong>02</strong>
+						<span>páginas internas</span>
+					</div>
+					<div class="metric-card">
+						<strong>1</strong>
+						<span>login funcional</span>
+					</div>
+				</div>
+			</section>
+
+			<!-- Conteúdo secundário reduzido -->
+			<section class="grid-2">
+				<article class="panel">
+					<h2>Atalhos rápidos</h2>
+					<div class="list">
+						<div class="list-item">
+							<div>
+								<strong>Entrada recente</strong>
+								<small>Acesso efetuado com sucesso.</small>
+							</div>
+							<span class="status success">OK</span>
+						</div>
+
+						<div class="list-item">
+							<div>
+								<strong>Itens pendentes</strong>
+								<small>Seções prontas para receber conteúdo depois.</small>
+							</div>
+							<span class="status warning">2</span>
+						</div>
+
+						<div class="list-item">
+							<div>
+								<strong>Alertas</strong>
+								<small>Nenhum erro crítico registrado.</small>
+							</div>
+							<span class="status danger">1</span>
+						</div>
+					</div>
+				</article>
+
+				<article class="panel">
+						<h2>Resumo</h2>
+					<p class="panel-copy">
+							A home ficou como painel simples. Se quiser ampliar depois, o ideal é adicionar só blocos úteis e manter
+							a mesma hierarquia visual.
+					</p>
+					<div class="side-summary">
+						<div>
+							<strong>Fluxo</strong>
+							<span>login -> home -> saída</span>
+						</div>
+						<div>
+							<strong>Navegação</strong>
+							<span>apenas itens internos</span>
+						</div>
+					</div>
+				</article>
+			</section>
+		</main>
+	</div>
+
+	<script>
+		// Mostra o nome vindo do login; se não houver, usa um padrão.
+		const storedUser = sessionStorage.getItem('pedeUser') || 'usuário';
+		document.getElementById('welcomeUser').textContent = `Olá, ${storedUser}`;
+
+		// Limpa a sessão ao sair e leva de volta ao login.
+		document.getElementById('logoutLink').addEventListener('click', () => {
+			sessionStorage.removeItem('pedeUser');
+		});
+	</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>PEDe | Página inicial</title>
+	<meta name="description" content="Página inicial do site PEDe com apresentação, destaques e acesso às áreas de login e home.">
+	<link rel="stylesheet" href="index.css">
+</head>
+<body>
+	<div class="site-wrap">
+		<!-- Cabeçalho principal do site -->
+		<header class="site-header">
+			<div class="site-header-inner">
+				<a class="site-logo" href="#inicio" aria-label="Ir para o início">
+					<span class="site-logo-mark" aria-hidden="true"></span>
+					<span>PEDe</span>
+				</a>
+
+				<nav class="site-nav" aria-label="Navegação principal">
+					<a class="active" href="#inicio">Início</a>
+					<a href="sobre.html">Sobre</a>
+					<a href="recursos.html">Recursos</a>
+					<a href="login.html">Login</a>
+				</nav>
+			</div>
+		</header>
+
+		<main class="site-main" id="inicio">
+			<!-- Seção de abertura com chamada principal -->
+			<section class="hero">
+				<div class="hero-grid">
+					<div class="hero-copy">
+						<span class="eyebrow">Acesso direto</span>
+						<h1>Uma entrada limpa para o sistema.</h1>
+						<p>
+							Página inicial enxuta para apresentar o projeto, levar ao login e mostrar o essencial sem excesso.
+						</p>
+
+						<div class="cta-row">
+							<a class="btn btn-primary" href="login.html">Entrar no sistema</a>
+							<a class="btn btn-secondary" href="recursos.html">Ver recursos</a>
+						</div>
+					</div>
+
+					<div class="hero-visual" aria-hidden="true">
+						<div class="visual-grid">
+							<article class="glass-card visual-main">
+								<div class="card-headline">Visão rápida</div>
+								<h3>Entrada leve, navegação curta e conteúdo útil.</h3>
+								<p>O bloco principal reúne estado geral, atalho de entrada e resumo visual em uma única área.</p>
+								<div class="card-metrics">
+									<span>Login funcional</span>
+									<span>Sobre e Recursos</span>
+									<span>Home protegida</span>
+								</div>
+							</article>
+							<article class="glass-card visual-mini">
+								<strong>Login</strong>
+								<span>validação + redirecionamento</span>
+							</article>
+							<article class="glass-card visual-mini">
+								<strong>Fluxo curto</strong>
+								<span>menos páginas soltas</span>
+							</article>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Destaques resumidos -->
+			<section class="info-grid" id="recursos">
+				<article class="info-card">
+					<span class="info-icon" aria-hidden="true"></span>
+					<h2>Fluxo curto</h2>
+					<p>Menos cliques entre a apresentação, o login e a área interna.</p>
+				</article>
+
+				<article class="info-card">
+					<span class="info-icon" aria-hidden="true"></span>
+					<h2>Mais visual</h2>
+					<p>Cards, contraste e hierarquia ajudam a leitura sem poluir a tela.</p>
+				</article>
+
+				<article class="info-card">
+					<span class="info-icon" aria-hidden="true"></span>
+					<h2>Base pronta</h2>
+					<p>Estrutura simples para crescer depois sem refazer tudo do zero.</p>
+				</article>
+
+				<article class="info-card">
+					<span class="info-icon" aria-hidden="true"></span>
+					<h2>Sobre o projeto</h2>
+					<p>O PEDe foi pensado como uma base curta e clara, com leitura fácil e menos ruído visual.</p>
+				</article>
+
+				<article class="info-card">
+					<span class="info-icon" aria-hidden="true"></span>
+					<h2>Recursos</h2>
+					<p>Login validado, área interna protegida e páginas públicas separadas por função.</p>
+				</article>
+			</section>
+		</main>
+
+		<!-- Rodapé do site -->
+		<footer class="site-footer">
+			<div class="site-footer-inner">
+				<span>PEDe</span>
+				<span>Página inicial do site</span>
+			</div>
+		</footer>
+	</div>
+</body>
+</html>

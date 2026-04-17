@@ -1,0 +1,155 @@
+.page-panel {
+  padding: 24px 0 56px;
+}
+
+.page-intro,
+.page-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.page-box {
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.page-box h1,
+.page-box h2 {
+  margin-top: 0;
+}
+
+.section-title {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+}
+
+.page-list {
+  display: grid;
+  gap: 12px;
+}
+
+.page-list-spaced {
+  margin-top: 18px;
+}
+
+.page-item,
+.detail-card,
+.resource-card,
+.resource-detail-card {
+  background: rgba(15, 23, 42, 0.68);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.page-item {
+  padding: 16px;
+  border-radius: 18px;
+}
+
+.page-item strong,
+.detail-card strong,
+.resource-card strong,
+.resource-detail-card strong {
+  display: block;
+}
+
+.page-item strong {
+  margin-bottom: 6px;
+}
+
+.page-item p,
+.detail-card p,
+.resource-card p,
+.resource-detail-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.intro-copy {
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 60ch;
+}
+
+.detail-grid,
+.resource-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.detail-card,
+.resource-detail-card {
+  padding: 20px;
+  border-radius: 20px;
+}
+
+.detail-card strong,
+.resource-card strong,
+.resource-detail-card strong {
+  margin-bottom: 8px;
+}
+
+.about-footer,
+.resource-bottom {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.about-footer .page-box,
+.resource-bottom .page-box {
+  min-height: 100%;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.resource-card {
+  padding: 22px;
+  border-radius: var(--radius);
+}
+
+@media (max-width: 980px) {
+  .page-intro,
+  .page-hero-grid,
+  .detail-grid,
+  .about-footer,
+  .resource-grid,
+  .resource-detail-grid,
+  .resource-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .page-panel {
+    padding: 18px 0 42px;
+  }
+
+  .page-box,
+  .resource-card {
+    padding: 20px;
+  }
+
+  .section-title {
+    font-size: 1.05rem;
+  }
+
+  .page-item,
+  .detail-card,
+  .resource-detail-card {
+    padding: 14px;
+  }
+}

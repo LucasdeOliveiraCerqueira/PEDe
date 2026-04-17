@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>PEDe | Login</title>
+	<meta name="description" content="Tela de login do PEDe com validação simples e acesso à área interna.">
+	<link rel="stylesheet" href="login.css">
+</head>
+<body>
+	<div class="login-page">
+		<div class="login-shell">
+			<!-- Painel de apresentação -->
+			<section class="login-brand" aria-label="Apresentação do sistema">
+				<div>
+					<span class="brand-eyebrow">Acesso protegido</span>
+					<h1 class="brand-title">Entre e continue.</h1>
+					<p class="brand-copy">
+						Interface direta, poucos campos e foco no que importa. O login salva o nome do usuário nesta sessão e leva
+						para a home quando os dados estiverem corretos.
+					</p>
+				</div>
+
+				<div class="brand-stats" aria-hidden="true">
+					<div class="stat-card">
+						<strong class="stat-value">1</strong>
+						<span class="stat-label">tela de acesso</span>
+					</div>
+					<div class="stat-card">
+						<strong class="stat-value">2</strong>
+						<span class="stat-label">campos essenciais</span>
+					</div>
+					<div class="stat-card">
+						<strong class="stat-value">0</strong>
+						<span class="stat-label">ruído visual</span>
+					</div>
+				</div>
+			</section>
+
+			<!-- Formulário de login funcional -->
+			<section class="login-card" aria-label="Formulário de login">
+				<div class="login-header">
+					<h1>Login</h1>
+					<p>Use um e-mail válido e uma senha com pelo menos 4 caracteres.</p>
+				</div>
+
+				<form class="login-form" id="loginForm" novalidate>
+					<div class="field">
+						<label for="email">E-mail</label>
+						<input id="email" name="email" type="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+					</div>
+
+					<div class="field">
+						<div class="field-inline">
+							<label for="password">Senha</label>
+							<a class="helper-link" href="index.html">Voltar</a>
+						</div>
+						<input id="password" name="password" type="password" placeholder="Digite sua senha" autocomplete="current-password" minlength="4" required>
+					</div>
+
+					<label class="checkbox-row">
+						<input type="checkbox" name="remember" id="remember">
+						<span>Manter acesso nesta sessão</span>
+					</label>
+
+					<div id="loginMessage" class="login-footer" aria-live="polite">Preencha os campos para entrar.</div>
+
+					<div class="button-row">
+						<button class="btn btn-primary" type="submit">Entrar</button>
+						<a class="btn btn-secondary" href="index.html">Voltar para a página inicial</a>
+					</div>
+				</form>
+			</section>
+		</div>
+	</div>
+
+	<script>
+		// Login simples em front-end, sem backend.
+		const form = document.getElementById('loginForm');
+		const message = document.getElementById('loginMessage');
+
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+
+			const email = document.getElementById('email').value.trim();
+			const password = document.getElementById('password').value.trim();
+			const remember = document.getElementById('remember').checked;
+
+			if (!email || !password) {
+				message.textContent = 'Preencha e-mail e senha para continuar.';
+				return;
+			}
+
+			if (password.length < 4 || !email.includes('@')) {
+				message.textContent = 'Confira o formato do e-mail e o tamanho da senha.';
+				return;
+			}
+
+			const userName = email.split('@')[0];
+			sessionStorage.setItem('pedeUser', userName);
+
+			if (remember) {
+				localStorage.setItem('pedeRememberedUser', userName);
+			}
+
+			message.textContent = 'Login validado. Redirecionando...';
+			window.location.href = 'home.html';
+		});
+
+		// Restaura um nome salvo para deixar o fluxo mais rápido.
+		const rememberedUser = localStorage.getItem('pedeRememberedUser');
+		if (rememberedUser) {
+			document.getElementById('email').value = `${rememberedUser}@exemplo.com`;
+		}
+	</script>
+</body>
+</html>
